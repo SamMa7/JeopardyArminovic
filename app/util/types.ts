@@ -26,5 +26,11 @@ export enum WebsocketMsg {
     MINUS = 'minus',
     PLUS = 'plus',
     CHANGEBOARD = 'changeBoard',
-    RESET = 'reset'
+    RESETPOINTS = 'resetPoints',
+    RESETQUESTION = 'resetQuestion',
+    OPENQUESTION = 'openQuestion',
+    RIGHT = 'right',
+    WRONG = 'wrong',
+    SHOWANSWER = 'showAnswer',
+    SETQUESTION = 'setQuestion',
 }

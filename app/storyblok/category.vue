@@ -1,6 +1,6 @@
 <template>
     <div class="h-full flex flex-col gap-3">
-        <h2 class="text-center py-3 px-2 bg-purple-600 text-xl font-semibold">{{ category.header }}</h2>
+        <h2 class="text-center py-3 px-2 bg-purple-600 text-xl font-semibold cursor-default">{{ category.header }}</h2>
         <div :class="`grid grid-rows-${questionCols} gap-3 grow`">
             <template v-for="question in category.questions">
                 <Question :question="question"/>
@@ -12,7 +12,7 @@
 <script setup lang="ts">
     import type { Category } from '~/util/types';
 
-    const { category, questionCols } = defineProps<{
+    defineProps<{
         category: Category;
         questionCols: number;
     }>();

@@ -31,6 +31,10 @@
                     <nuxt-link v-for="team in teams" :to="`/teams/${team.name.toLowerCase().replace(' ','-')}`" class="button">{{ team.name }}</nuxt-link>
                 </div>
             </div>
+            <div>
+                <h2 class="pb-3 text-2xl">Board</h2>
+                <GameBoard :clickable="true" />
+            </div>
             
         </div>
         <div class="flex flex-col gap-5 p-5 w-1/3">
