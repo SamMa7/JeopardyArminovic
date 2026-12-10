@@ -1,11 +1,5 @@
 import { defineStore } from 'pinia'
-import Team from '~/storyblok/team.vue';
-
-export type Team = {
-    name: string,
-    password: string,
-    points: number,
-}
+import type { Team } from '~/util/types';
 
 export const useTeamsStore = defineStore('teams', () => {
     const teams = ref<Team[]>([]);

@@ -4,7 +4,6 @@ const room = 'ROOM'
 export default defineWebSocketHandler({
   open(peer) {
     peer.subscribe(room)
-    peer.publish(room, 'Another user joined the chat')
   },
   close(peer) {
     console.log('closed WS', peer)

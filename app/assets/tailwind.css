@@ -2,10 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-button {
+button, .button {
     @apply bg-slate-700 text-white px-5 py-2 rounded-md;
 }
 
-input {
+input, select {
     @apply border border-black rounded-md px-4 py-2;
 }

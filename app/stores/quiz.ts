@@ -1,50 +1,50 @@
 import { defineStore } from 'pinia'
-import Category from '~/storyblok/category.vue'
-
-export type Question = {
-    id: string,
-    question: string,
-    answer: string,
-    points: string,
-    clicked?: boolean,
-}
-
-export type Category = {
-    header: string,
-    questions: Question[]
-}
+import type { Board } from '~/util/types';
 
 export const useQuizStore = defineStore('quiz', () => {
-    const quiz = ref<Category[]>([]);
+    const quiz = ref<Board[]>([]);
+    const activeBoard =ref<Board>();
 
     const initialQuiz = async () => {
         const storyblokApiToken = useRuntimeConfig().public.storyblokApiToken;
 
         try{
             const response = await $fetch('https://api.storyblok.com/v2/cdn/stories/game?token=' + storyblokApiToken);
-            const data = response.story.content.categories;
+            const data = response.story.content.boards;
+            console.log(response);
+            console.log(data);
 
-            quiz.value = data.map((category) => {
+            quiz.value = data.map((board) => {
                 return {
-                    header: category.header,
-                    questions: category.questions.map((question) => {
+                    ...board,
+                    categories: board.categories.map((category) => {
                         return {
-                            id: question._uid,
-                            question: question.question,
-                            answer: question.answer,
-                            points: question.points,
-                            clicked: false,
+                            ...category,
+                            questions: category.questions.map((question) => {
+                                return {
+                                    ...question,
+                                    id: question._uid,
+                                    clicked: false,
+                                }
+                            })
                         }
                     })
                 }
             })
             
+            activeBoard.value = quiz.value[0];
         } catch (e) {
             console.log(e)
         }
     };
 
-    return {quiz, initialQuiz};
+    const setActiveBoard = (name: string) => {
+        const findBoard = quiz.value.find(board => board.name === name);
+        if(!findBoard) return;
+        activeBoard.value = findBoard;
+    }
+
+    return {quiz, initialQuiz, activeBoard, setActiveBoard};
 }, {persist: {
     storage: piniaPluginPersistedstate.localStorage(),
 }})

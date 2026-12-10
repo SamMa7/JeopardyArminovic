@@ -10,7 +10,7 @@
 </template>
 
 <script setup lang="ts">
-    import {type Category} from '~/stores/quiz.ts';
+    import type { Category } from '~/util/types';
 
     const { category, questionCols } = defineProps<{
         category: Category;
