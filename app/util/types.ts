@@ -2,7 +2,7 @@ export type Question = {
     id: string,
     question: string,
     answer: string,
-    points: string,
+    points: number,
     clicked?: boolean,
 }
 

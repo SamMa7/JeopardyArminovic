@@ -4,6 +4,9 @@ import type { Team } from '~/util/types';
 export const useTeamsStore = defineStore('teams', () => {
     const teams = ref<Team[]>([]);
 
+    const buzzerdTeam = ref<Team | undefined>();
+    const activeTeam = ref<Team | undefined>();
+
     const initializeTeams = async () => {
         const storyblokApiToken = useRuntimeConfig().public.storyblokApiToken;
 
@@ -43,7 +46,7 @@ export const useTeamsStore = defineStore('teams', () => {
         })
     };
 
-    return {teams, initializeTeams, addPoints, substractPoints, resetPoints};
+    return {teams, activeTeam, buzzerdTeam, initializeTeams, addPoints, substractPoints, resetPoints};
 }, {
     persist: {storage: piniaPluginPersistedstate.localStorage()},
     share: {enable: true}

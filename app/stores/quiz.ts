@@ -26,6 +26,7 @@ export const useQuizStore = defineStore('quiz', () => {
                                     ...question,
                                     id: question._uid,
                                     clicked: false,
+                                    points: Number(question.points)
                                 }
                             })
                         }

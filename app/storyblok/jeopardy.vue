@@ -5,13 +5,19 @@
         </div> 
         <GameBoard :clickable="false"/>
         <div class="h-64 bg-green-500 py-3 px-5 flex w-screen justify-between">
+                <div 
+                    class="bg-white aspect-video" 
+                >
+                    Host
+                </div>
             <ClientOnly>
-                <div v-for="(_, index) in Array(Number(teams.length+1))" class="bg-white aspect-video" >
-                    <div v-if="index && teams.length && teams[index-1]">
-                        {{ teams[index-1]?.name }}
-                        {{ teams[index-1]?.points }}
-                    </div>
-                    
+                <div 
+                    v-for="team in teams" 
+                    class="bg-white aspect-video border-4"
+                    :class="{ 'border border-red-600': activeTeam?.name === team.name }"
+                >
+                        {{ team.name }}
+                        {{ team.points }}
                 </div>
             </ClientOnly>
         </div>
@@ -22,7 +28,7 @@
 import { WebsocketMsg, type Question } from '~/util/types';
 
     const teamsStore = useTeamsStore();
-    const { teams } = storeToRefs(teamsStore);
+    const { teams, activeTeam } = storeToRefs(teamsStore);
 
     const quizStore = useQuizStore();
 
