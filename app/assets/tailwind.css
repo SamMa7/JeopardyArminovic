@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 button, .button {
-    @apply bg-slate-700 text-white px-5 py-2 rounded-md;
+    @apply bg-slate-700 text-white px-5 py-2 rounded-md w-fit;
 }
 
 input, select {

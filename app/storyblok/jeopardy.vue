@@ -2,17 +2,18 @@
     <div class="h-screen flex flex-col max-w-screen">
         <div class="px-5 py-3">
             <h1 class="text-3xl">Arminovic Jeopardy</h1>
-            <h2>{{ activeBoard?.name }}</h2>
         </div> 
-        <GameBoard :clickable="false" />
+        <GameBoard :clickable="false"/>
         <div class="h-64 bg-green-500 py-3 px-5 flex w-screen justify-between">
-            <div v-for="(_, index) in Array(Number(teams.length+1))" class="bg-white aspect-video" >
-                <div v-if="index && teams.length && teams[index-1]">
-                    {{ teams[index-1]?.name }}
-                    {{ teams[index-1]?.points }}
+            <ClientOnly>
+                <div v-for="(_, index) in Array(Number(teams.length+1))" class="bg-white aspect-video" >
+                    <div v-if="index && teams.length && teams[index-1]">
+                        {{ teams[index-1]?.name }}
+                        {{ teams[index-1]?.points }}
+                    </div>
+                    
                 </div>
-                
-            </div>
+            </ClientOnly>
         </div>
     </div>
 
@@ -28,13 +29,12 @@
 </template>
 
 <script setup lang="ts">
-    import { WebsocketMsg, type Question } from '~/util/types';
+import { WebsocketMsg, type Question } from '~/util/types';
 
     const teamsStore = useTeamsStore();
     const { teams } = storeToRefs(teamsStore);
 
     const quizStore = useQuizStore();
-    const { activeBoard } = storeToRefs(quizStore);
 
     const showModal = ref(false);
     const showAnswer = ref(false);
