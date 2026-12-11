@@ -14,7 +14,10 @@
                 <div 
                     v-for="team in teams" 
                     class="bg-white aspect-video border-4"
-                    :class="{ 'border border-red-600': activeTeam?.name === team.name }"
+                    :class="{ 
+                        'border-purple-500': isActiveTeam,
+                        'border-red-600': isBuzzedTeam,
+                    }"
                 >
                         {{ team.name }}
                         {{ team.points }}
@@ -28,13 +31,16 @@
 import { WebsocketMsg, type Question } from '~/util/types';
 
     const teamsStore = useTeamsStore();
-    const { teams, activeTeam } = storeToRefs(teamsStore);
+    const { teams, activeTeam, buzzedTeam } = storeToRefs(teamsStore);
 
     const quizStore = useQuizStore();
 
     const showModal = ref(false);
     const showAnswer = ref(false);
     const answeredRight = ref<undefined|true|false>(undefined);
+
+    const isActiveTeam = (teamName: string) => teamName === activeTeam.value?.name;
+    const isBuzzedTeam = (teamName: string) => teamName === buzzedTeam.value?.name && !isBuzzedTeam;
 
     const resetSelectedQuestion = () => {
         showAnswer.value = false;

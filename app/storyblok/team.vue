@@ -1,31 +1,37 @@
 <template>
     <div class="flex flex-col gap-10 p-5">
         <div class="flex flex-col">
-            <div>Team Name: {{ teamName }}</div>
+            <div>Team Name: {{ team?.name }}</div>
+            <div>Team Punkte: {{ team?.points }}</div>
             <div>websocketstatus: {{ status }}</div>
         </div>
         
-        <button @click="click()">Button</button>
+        <button :disabled="disableBuzzer ? true : false" @click="click()">BUZZ</button>
     </div>
 </template>
 
 <script setup lang="ts">
+import { WebsocketMsg } from '~/util/types';
+
     const {blok} = defineProps({blok: Object});
+
+    const teamsStore = useTeamsStore();
+    const { disableBuzzer } = storeToRefs(teamsStore);
+    const { getTeamByName } = teamsStore;
+
+    const team = ref(getTeamByName(blok?.teamName));
 
     const { status, send, open, close } = useWebSocket(`/ws/websocket`, {
         onConnected(ws) {
-            send(`Team ${teamName} ist Connected`)
+            send(`Team ${team.value?.name} ist Connected`)
         },
         onDisconnected(ws) {
-            send(`Team ${teamName} ist Disconnected`)
+            send(`Team ${team.value?.name} ist Disconnected`)
         },
     });
 
-    const teamName = blok?.teamName;
-    const password = blok?.password;
-
     const click = () => {
-        send(`Team ${teamName} hat gedrückt!`)
+        send(`${WebsocketMsg.BUZZED};${team.value?.name}`)
     }
 
     onMounted(() => {

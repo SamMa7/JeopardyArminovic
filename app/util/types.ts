@@ -28,4 +28,5 @@ export enum WebsocketMsg {
     RIGHT = 'right',
     WRONG = 'wrong',
     SHOWANSWER = 'showAnswer',
+    BUZZED = 'buzzed',
 }

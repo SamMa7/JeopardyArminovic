@@ -1,5 +1,5 @@
 <template>
-    <div class="flex h-screen">
+    <div class="flex h-screen overflow-hidden">
         <div class="flex flex-col gap-10 p-5 w-2/3">
             <div>
                 <div class="flex gap-10">
@@ -18,7 +18,14 @@
                     <div class="flex flex-col gap-2"> 
                         <h2 class="text-2xl">Team</h2>
                         
-                        <span>Team als erstes gebuzzert: {{ buzzerdTeam?.name }}</span>
+                        <span>Team als erstes gebuzzert: {{ buzzedTeam?.name }}</span>
+                        <span>Buzzer: {{ disableBuzzer ? 'disabled' : 'active' }}</span>
+                        <div class="flex gap-3">
+                            <button @click="setBuzzedTeam(undefined)">reset Buzzed Team</button>
+                            <button @click="() => disableBuzzer = true">disable Buzzer</button>
+                            <button @click="() => disableBuzzer = false">activate Buzzer</button>
+                        </div>
+            
                         <h2 class="text-2xl">Aktive Frage</h2>
                         <ClientOnly>
                             <span>Frage: {{ currentQuestion?.question }}</span>
@@ -95,8 +102,9 @@
         <div class="flex flex-col gap-5 p-5 w-1/3 bg-slate-200 m-10 rounded-lg">
             <button @click="messages = []">clear Messages</button>
             <ClientOnly>Websocket: {{ status }} </ClientOnly>
-            <div v-for="message in messages"> {{ message }} </div>
-
+            <div class="h-full max-h-full overflow-scroll overflow-x-hidden">
+                <div v-for="message in messages"> {{ message }} </div>
+            </div>
         </div>
     </div>
 </template>
@@ -104,30 +112,41 @@
 <script setup lang="ts">
     import { useWebSocket } from '@vueuse/core'
     import TeamsPicker from '~/components/teamsPicker.vue';
-    import { type Board, type Team } from '~/util/types';
+    import { WebsocketMsg, type Board, type Team } from '~/util/types';
 
     const teamsStore = useTeamsStore();
-    const { teams, activeTeam, buzzerdTeam } = storeToRefs(teamsStore);
-    const { initializeTeams, resetPoints, addPoints, substractPoints } = teamsStore;
+    const { teams, activeTeam, buzzedTeam, disableBuzzer } = storeToRefs(teamsStore);
+    const { initializeTeams, resetPoints, addPoints, substractPoints, setBuzzedTeam, setActiveTeamOrNext } = teamsStore;
 
     const quizStore = useQuizStore();
     const { activeBoard, quiz, currentQuestion } = storeToRefs(quizStore);
     const { initialQuiz, setActiveBoard, setCurrentQuestion } = quizStore;
 
     const addPointsValue = ref(currentQuestion.value?.points ?? 0);
-    const addPointsTeam = ref<Team|undefined>(teams.value[0]);
+    const addPointsTeam = ref<Team|undefined>(buzzedTeam.value ?? teams.value[0]);
 
     const selectedBoard = ref<Board|undefined>(activeBoard.value);
 
     const messages = ref<string[]>([]);
+    const toTimeString = (time: number) => {
+        return String(time).padStart(2, '0')
+    }
     const { status, send, open, close } = useWebSocket(`/ws/websocket`, {
         onMessage(ws, event) {
+            const message = event.data;
+
             const timestamp = new Date(event.timeStamp);
-            const toTimeString = (time: number) => {
-                return String(time).padStart(2, '0')
-            }
             const timeString = `${toTimeString(timestamp.getHours())}:${toTimeString(timestamp.getMinutes())}:${toTimeString(timestamp.getSeconds())}`
-            messages.value.push(`${timeString}: ${event.data}`);
+            messages.value.push(`${timeString}: ${message}`);
+            
+            const values = message.replace(' ', '').split(';');
+
+            if(values[0] != WebsocketMsg.BUZZED || disableBuzzer.value) return;
+            const success = setBuzzedTeam(values[1]);
+            if(success) {
+                addPointsTeam.value = buzzedTeam.value;
+                disableBuzzer.value = true;
+            }
         },
     });
     
@@ -146,7 +165,6 @@
         const success = setCurrentQuestion(questionId);
         if(success) {
             addPointsValue.value = currentQuestion.value?.points ?? 0;
-            // addPointsTeam.value = active Team
         }
         //on Game Board
     }
@@ -155,22 +173,6 @@
         addPointsValue.value = 0;
         setCurrentQuestion(undefined);
     };
-
-    const setActiveTeamOrNext = (index?: number) => {
-        if(index !== undefined) {
-            activeTeam.value = teams.value[index];
-            return;
-        }
-
-        const indexActiveTeam = teams.value.findIndex((team) => team.name === activeTeam.value?.name);
-        if(indexActiveTeam < 0 || indexActiveTeam === teams.value.length-1) {
-            activeTeam.value = teams.value[0];
-            return;
-        }
-
-        //otherwise next Team
-        activeTeam.value = teams.value[indexActiveTeam+1];
-    } 
 
     onMounted(() => {
         open()
