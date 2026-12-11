@@ -16,6 +16,7 @@
     "nuxt": "^4.7.1",
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
+    "pinia-shared-state": "^2.1.0",
     "vue": "^3.5.47",
     "vue-router": "^5.6.1"
   },

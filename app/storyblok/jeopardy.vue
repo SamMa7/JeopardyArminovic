@@ -32,11 +32,9 @@
 
     const teamsStore = useTeamsStore();
     const { teams } = storeToRefs(teamsStore);
-    const { resetPoints, addPoints, substractPoints} = teamsStore;
 
     const quizStore = useQuizStore();
     const { activeBoard } = storeToRefs(quizStore);
-    const { setActiveBoard, getQuestion } = quizStore;
 
     const showModal = ref(false);
     const showAnswer = ref(false);
@@ -62,18 +60,6 @@
             const values = message.replace(' ', '').split(';');
 
             switch (values[0] as WebsocketMsg) {
-                case WebsocketMsg.RESETPOINTS:
-                    resetPoints();
-                    return;
-                case WebsocketMsg.MINUS:
-                    substractPoints(values[1], Number(values[2]));
-                    return;
-                case WebsocketMsg.PLUS:
-                    addPoints(values[1], Number(values[2]));
-                    return;
-                case WebsocketMsg.CHANGEBOARD:
-                    setActiveBoard(values[1]);
-                    return;
                 case WebsocketMsg.OPENQUESTION:
                     showModal.value = true;
                     return;
@@ -91,7 +77,7 @@
                 case WebsocketMsg.RESETQUESTION:
                     resetSelectedQuestion();
                 case WebsocketMsg.SETQUESTION: 
-                    selectedQuestion.value = getQuestion(values[1]);
+                    //selectedQuestion.value = getQuestion(values[1]);
                 default:
                     console.log(values);
             }

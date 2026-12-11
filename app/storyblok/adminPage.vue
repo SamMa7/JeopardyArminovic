@@ -4,7 +4,7 @@
             <div>
                 <h2 class="pb-3 text-2xl">Controlls</h2>
                 <div class="flex gap-5">
-                    <button @click="() => {resetPoints(); send(WebsocketMsg.RESET)}">reset points</button>
+                    <button @click="() => {resetPoints(); resetPoints}">reset points</button>
                     <button @click="initialQuiz">Lade Quiz</button>
                     <button @click="initializeTeams">Lade Teams</button>
                 </div>
@@ -20,8 +20,8 @@
                 <div class="flex gap-3">
                     <TeamsPicker v-model="teamPointsDropdown" />
                     <input v-model="inputValue" type="number" />
-                    <button @click="addPoints('+')" class="text-2xl">+</button>
-                    <button @click="addPoints('-')" class="text-2xl">-</button>
+                    <button @click="points('+')" class="text-2xl">+</button>
+                    <button @click="points('-')" class="text-2xl">-</button>
                 </div>
             </div>
             <div>
@@ -33,7 +33,8 @@
             </div>
             <div>
                 <h2 class="pb-3 text-2xl">Board</h2>
-                <GameBoard :clickable="true" />
+                selectedBoard: {{ selectedBoard?.name }}
+                <GameBoard :clickable="true"/>
             </div>
             
         </div>
@@ -53,14 +54,15 @@
 
     const teamsStore = useTeamsStore();
     const { teams } = storeToRefs(teamsStore);
-    const { initializeTeams, resetPoints } = teamsStore;
+    const { initializeTeams, resetPoints, addPoints, substractPoints } = teamsStore;
 
     const quizStore = useQuizStore();
-    const { initialQuiz, activeBoard, quiz } = quizStore;
+    const { activeBoard, quiz } = storeToRefs(quizStore);
+    const { initialQuiz, setActiveBoard } = quizStore;
 
     const inputValue = ref(0);
     const teamPointsDropdown = ref<Team|undefined>(teams.value[0]);
-    const selectedBoard = ref<Board|undefined>(activeBoard);
+    const selectedBoard = ref<Board|undefined>(activeBoard.value);
 
     const messages = ref<string[]>([]);
     const { status, send, open, close } = useWebSocket(`/ws/websocket`, {
@@ -74,13 +76,14 @@
         },
     });
     
-    const addPoints = (mathematicalSymbol: '+' | '-') => {
-        if(!teamPointsDropdown) return;
-        send(`${mathematicalSymbol == '-' ? WebsocketMsg.MINUS : WebsocketMsg.PLUS};${teamPointsDropdown.value?.name};${inputValue.value}`);
+    const points = (mathematicalSymbol: '+' | '-') => {
+        if(!teamPointsDropdown.value) return;
+        mathematicalSymbol == '-' ? substractPoints(teamPointsDropdown.value?.name, inputValue.value) : addPoints(teamPointsDropdown.value?.name, inputValue.value)
     };
 
     const changeBoard = () => {
-        send(`${WebsocketMsg.CHANGEBOARD};${selectedBoard.value?.name}`);
+        if (!selectedBoard.value) return;
+        setActiveBoard(selectedBoard.value?.name)
     }
 
     onMounted(() => {

@@ -1,5 +1,4 @@
 import { defineStore } from 'pinia'
-import Category from '~/storyblok/category.vue';
 import type { Board } from '~/util/types';
 
 export const useQuizStore = defineStore('quiz', () => {
@@ -49,7 +48,10 @@ export const useQuizStore = defineStore('quiz', () => {
         return activeBoard.value?.categories.find(Category => Category.questions.find(question => question.id === id))
     }
 
+
+
     return {quiz, initialQuiz, activeBoard, setActiveBoard, getQuestion};
-}, {persist: {
-    storage: piniaPluginPersistedstate.localStorage(),
-}})
+}, {
+    persist: true,
+    share: {enable: true}
+});
