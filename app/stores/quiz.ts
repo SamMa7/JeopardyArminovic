@@ -52,6 +52,6 @@ export const useQuizStore = defineStore('quiz', () => {
 
     return {quiz, initialQuiz, activeBoard, setActiveBoard, getQuestion};
 }, {
-    persist: true,
+    persist: {storage: piniaPluginPersistedstate.localStorage()},
     share: {enable: true}
 });

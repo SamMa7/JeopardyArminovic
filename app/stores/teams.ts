@@ -45,6 +45,6 @@ export const useTeamsStore = defineStore('teams', () => {
 
     return {teams, initializeTeams, addPoints, substractPoints, resetPoints};
 }, {
-    persist: true,
+    persist: {storage: piniaPluginPersistedstate.localStorage()},
     share: {enable: true}
 });
