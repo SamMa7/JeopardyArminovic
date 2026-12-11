@@ -23,14 +23,9 @@ export type Team = {
 }
 
 export enum WebsocketMsg {
-    MINUS = 'minus',
-    PLUS = 'plus',
-    CHANGEBOARD = 'changeBoard',
-    RESETPOINTS = 'resetPoints',
     RESETQUESTION = 'resetQuestion',
     OPENQUESTION = 'openQuestion',
     RIGHT = 'right',
     WRONG = 'wrong',
     SHOWANSWER = 'showAnswer',
-    SETQUESTION = 'setQuestion',
 }
