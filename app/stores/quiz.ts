@@ -3,8 +3,9 @@ import type { Question, Board } from '~/util/types';
 
 export const useQuizStore = defineStore('quiz', () => {
     const quiz = ref<Board[]>([]);
-    const activeBoard =ref<Board>();
+    const activeIndex =ref<number>(0);
     const currentQuestion = ref<Question|undefined>(undefined);
+    const activeBoard = computed(() => quiz.value[activeIndex.value]);
 
     const initialQuiz = async () => {
         const storyblokApiToken = useRuntimeConfig().public.storyblokApiToken;
@@ -33,22 +34,21 @@ export const useQuizStore = defineStore('quiz', () => {
                 }
             })
             
-            activeBoard.value = quiz.value[0];
+            activeIndex.value = 0;
             currentQuestion.value = undefined;
         } catch (e) {
             console.log(e)
         }
     };
 
-    const setActiveBoard = (name: string) => {
-        const findBoard = quiz.value.find(board => board.name === name);
-        if(!findBoard) return;
-        activeBoard.value = findBoard;
+    const getActiveBoard = () => {
+        return quiz.value[activeIndex.value];
     }
 
     const findQuestion = (id: string | undefined) => {
+        const activeBoard = getActiveBoard();
         if(!activeBoard) return;
-        const questions = activeBoard.value?.categories.flatMap((cat) => cat.questions);
+        const questions = activeBoard.categories.flatMap((cat) => cat.questions);
         return questions?.find(question => question.id === id);
     }
 
@@ -69,7 +69,7 @@ export const useQuizStore = defineStore('quiz', () => {
         if(question) question.clicked = false;
     }
 
-    return {quiz, activeBoard, currentQuestion, initialQuiz, setActiveBoard, setCurrentQuestion, resetClicked};
+    return {quiz, activeIndex, currentQuestion, activeBoard, initialQuiz, getActiveBoard, setCurrentQuestion, resetClicked };
 }, {
     persist: {storage: piniaPluginPersistedstate.localStorage()},
     share: {enable: true}

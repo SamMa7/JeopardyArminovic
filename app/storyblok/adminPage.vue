@@ -11,8 +11,8 @@
                         <div>
                             <ClientOnly>
                                 <label class="pr-3">Board Wählen:</label>
-                                <select v-model="activeBoard">
-                                    <option v-for="board in quiz" :value="board">{{ board.name }}</option>
+                                <select v-model="activeIndex">
+                                    <option v-for="(board, _index) in quiz" :value="_index">{{ board.name }}</option>
                                 </select>
                             </ClientOnly>
                         </div>
@@ -130,8 +130,8 @@
     const { initializeTeams, resetPoints, addPoints, substractPoints, setBuzzedTeam, setActiveTeam, setNextActiveTeam } = teamsStore;
 
     const quizStore = useQuizStore();
-    const { activeBoard, quiz, currentQuestion } = storeToRefs(quizStore);
-    const { initialQuiz, setActiveBoard, setCurrentQuestion } = quizStore;
+    const { activeIndex, quiz, currentQuestion } = storeToRefs(quizStore);
+    const { initialQuiz, setCurrentQuestion } = quizStore;
 
     const addPointsValue = ref(currentQuestion.value?.points ?? 0);
     const addPointsTeam = ref<Team|undefined>(buzzedTeam.value ?? teams.value[0]);
@@ -189,17 +189,3 @@
         close();
     })
 </script>
-
-
-<!--
-
-
-               
-            </div>
-            <div class="flex gap-10">
-            
-                
-                
-            </div>
-
--->
