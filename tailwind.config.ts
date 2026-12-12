@@ -10,7 +10,15 @@ export default <Partial<Config>>{
     {pattern: /grid-rows-./,}
   ],
   theme: {
-      extend: {
-      },
-  }
+        extend: {
+            colors: { 
+                arminGray: '#151515',
+                arminBlack: '#090909',
+                arminGold: '#e5c083',
+                arminBlue: '#0ecce8',
+            }
+        },
+        fontFamily: {
+        },
+    }
 };

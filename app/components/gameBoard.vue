@@ -1,6 +1,6 @@
 <template>
     <ClientOnly>
-        <div :class="`grid grid-cols-${activeBoard?.categories.length} gap-4 grow bg-blue-600 px-5 py-3`">
+        <div :class="`grid grid-cols-${activeBoard?.categories.length} gap-1 max-w-[1600px]`">
             <div v-for="category in activeBoard?.categories" class="col-span-1">
                 <Category :category="category" :questionCols="highestQuestionCount" @select-question="(question) => $emit('selectQuestion', question)" :admin="admin"/>
             </div>

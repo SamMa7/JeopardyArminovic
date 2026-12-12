@@ -23,8 +23,8 @@ export default defineNuxtConfig({
     '@vueuse/nuxt',
   ],
   css: [
-    '~/assets/tailwind.css',
-    '~/assets/animations.css',
+    '~/assets/css/tailwind.css',
+    '~/assets/css/animations.css',
   ],
   runtimeConfig: {
     basicAuthUser: '',    // via NUXT_BASIC_AUTH_USER

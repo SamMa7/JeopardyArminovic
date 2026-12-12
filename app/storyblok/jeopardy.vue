@@ -1,22 +1,22 @@
 <template>
-    <div class="h-screen flex flex-col max-w-screen">
+    <div 
+        class="h-screen flex flex-col max-w-screen mainBG items-center"
+    >
         <div class="px-5 py-3">
             <h1 class="text-3xl">Arminovic Jeopardy</h1>
         </div> 
-        <GameBoard :admin="false"/>
-        <div class="h-64 bg-green-500 py-3 px-5 flex w-screen justify-between">
-                <div 
-                    class="bg-white aspect-video" 
-                >
+        <GameBoard :admin="false" class="grow py-3"/>
+        <div class="h-64 py-3 px-5 flex w-screen justify-between max-w-[1800px]">
+                <div class="cam">
                     Host
                 </div>
             <ClientOnly>
                 <div 
                     v-for="team in teams" 
-                    class="bg-white aspect-video border-4"
+                    class="cam border-4"
                     :class="{ 
-                        'border-yellow-500': isActiveTeam(team.name),
-                        'border-orange-500': isBuzzedTeam(team.name),
+                        'border-arminGold': isActiveTeam(team.name),
+                        'border-arminBlue': isBuzzedTeam(team.name),
                     }"
                 >
                         {{ team.name }}

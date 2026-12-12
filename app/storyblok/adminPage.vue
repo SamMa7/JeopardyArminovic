@@ -1,76 +1,54 @@
 <template>
-    <div class="flex h-screen overflow-hidden">
-        <div class="flex flex-col gap-10 p-5 w-2/3">
-            <div>
-                <div class="flex gap-10">
-                    <div class="flex flex-col gap-2">
-                        <h2 class="text-2xl">Board</h2>
-                        <ClientOnly>
-                            <div>
-                                <label class="pr-3">Select Board:</label>
+    <div class="flex h-screen overflow-hidden mainBG">
+
+        <div class="flex flex-col gap-10 p-5 w-3/4">
+            <div class="grid grid-cols-3 gap-5">
+                <div class=" col-span-2 gap-3">
+                    <GameBoard :admin="true" @select-question="(question) => selectQuestion(question)"/>
+                </div>
+                <div class="adminPanels justify-between col-span-1">
+                    <div class="flex flex-col gap-1 h-full">
+                        <div>
+                            <ClientOnly>
+                                <label class="pr-3">Board Wählen:</label>
                                 <select v-model="activeBoard">
                                     <option v-for="board in quiz" :value="board">{{ board.name }}</option>
                                 </select>
-                            </div>
-                        </ClientOnly>
-                        <GameBoard :admin="true" @select-question="(question) => selectQuestion(question)" class=" max-w-[500px]"/>
-                    </div>
-                    <div class="flex flex-col gap-2"> 
-                        <h2 class="text-2xl">Team</h2>
-                        
-                        <span>Team als erstes gebuzzert: {{ buzzedTeam?.name }}</span>
-                        <span>Buzzer: {{ disableBuzzer ? 'disabled' : 'active' }}</span>
-                        <div class="flex gap-3">
-                            <button @click="setBuzzedTeam(undefined)">reset Buzzed Team</button>
-                            <button @click="() => disableBuzzer = true">disable Buzzer</button>
-                            <button @click="() => disableBuzzer = false">activate Buzzer</button>
+                            </ClientOnly>
                         </div>
-            
                         <h2 class="text-2xl">Aktive Frage</h2>
                         <ClientOnly>
                             <span>Category: {{ currentQuestion?.category }}</span>
-                            <span>Frage: {{ currentQuestion?.question }}</span>
-                            <span>Antwort: {{ currentQuestion?.answer }}</span>
+                            <div class="h-full">
+                                <div class="h-1/2">Frage: {{ currentQuestion?.question }}</div>
+                                <div class="h-1/2">Antwort: {{ currentQuestion?.answer }}</div>
+                            </div>
                         </ClientOnly>
-                        <div class="flex flex-wrap gap-2">
-                            <button @click="resetSelectedQuestion()">reset selected Question</button>
-                            <button @click="send(WebsocketMsg.SHOWANSWER)">Show Answer</button>
-                            <button @click="send(`${WebsocketMsg.ANSWERED};right`)">Right</button>
-                            <button @click="send(`${WebsocketMsg.ANSWERED};wrong`)">wrong</button>
-                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button @click="resetSelectedQuestion()">reset Frage</button>
+                        <button @click="send(WebsocketMsg.SHOWANSWER)">Antwort anzeigen</button>
+                        <button @click="send(`${WebsocketMsg.ANSWERED};right`)">Right</button>
+                        <button @click="send(`${WebsocketMsg.ANSWERED};wrong`)">wrong</button>
                     </div>
                 </div>
-            </div>
-            <div class="flex gap-10">
-                <div class="flex flex-col gap-2">
-                    <h2 class="pb-3 text-2xl">Controlls</h2>
-                    <div class="flex flex-wrap gap-3">
-                        <button @click="initialQuiz">Lade Quiz</button>
-                        <button @click="initializeTeams">Lade Teams</button>
-                    </div>
-                </div>
-                <div class="flex flex-col gap-2">
-                    <h2 class="pb-3 text-2xl">Team Controlls</h2>
+                
+                <div class="adminPanels col-span-1">
+                    <h2 class="pb-2 text-2xl">Team Controlls</h2>
                     <ClientOnly>
-                        <span>Team an der Reihe: {{ activeTeam?.name }}</span>
+                        <span>an der Reihe: <TeamsPicker v-model="activeTeam" /></span>
                     </ClientOnly>
-                    <div class="flex flex-wrap gap-3">
+                    <div class="flex flex-wrap gap-1">
                         <button @click="setActiveTeam(undefined)">reset Active Team</button>
                         <button @click="setActiveTeam(0)">setFirst Team</button>
                         <button @click="setNextActiveTeam(true)">next Team</button>
                         <button @click="setNextActiveTeam(false)">previous Team</button>
                     </div>
-                    <div>
-                        <label>Manuel wählen: </label>
-                        <TeamsPicker v-model="activeTeam" />
-                    </div>
                 </div>
-            </div>
-            <div class="flex gap-10">
-                
-                <div class="flex flex-col gap-2">
-                    <h2 class="text-2xl">Punktevergabe</h2>
-                    <div class="flex gap-2">
+
+                <div class="adminPanels col-span-1">
+                    <h2 class="pb-2 text-2xl">Punktevergabe</h2>
+                    <div class="flex gap-1">
                         <TeamsPicker v-model="addPointsTeam" />
                         <input v-model="addPointsValue" type="number" />
                         <button @click="points('+')" class="text-xl">+</button>
@@ -78,40 +56,65 @@
                     </div>
                     <button @click="() => {resetPoints(); resetPoints}">reset ALL points</button>
                 </div>
-                <div class="flex flex-col gap-2">
-                    <h2 class="text-2xl">Punktestand</h2>
+
+                <div class="adminPanels">
+                    <h2 class="text-2xl">Buzzer</h2>
+                    <span>als erstes gebuzzert: {{ buzzedTeam?.name }}</span>
+                    <span>Buzzer: {{ disableBuzzer ? 'disabled' : 'active' }}</span>
+                    <div class="flex gap-3 flex-wrap">
+                        <button @click="setBuzzedTeam(undefined)">reset Buzzed Team</button>
+                        <button @click="() => disableBuzzer = true">disable Buzzer</button>
+                        <button @click="() => disableBuzzer = false">activate Buzzer</button>
+                    </div>
+                </div>
+        
+                <div class="adminPanels">
+                    <h2 class="text-2xl">Einzel Nachladen</h2>
+                    <div class="flex gap-1">
+                        <button @click="initialQuiz">Lade Quiz</button>
+                        <button @click="initializeTeams">Lade Teams</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-col gap-5 p-5 w-1/4">
+            <div class="grid grid-cols-2 gap-5">
+                <div class="adminPanels">
+                    <h2 class="pb-3 text-2xl">Punktestand</h2>
                     <ClientOnly>
                         <table>
                             <tbody>
-                                <tr>
-                                    <th class=" text-left">Team</th>
-                                    <th class=" text-left">Punkte</th>
+                                <tr class="px-1">
+                                    <th class="px-1 text-left">Team</th>
+                                    <th class="px-1 text-left">Punkte</th>
                                 </tr>
                                 <tr v-for="team in teams">
-                                    <td>{{ team.name }}</td>
-                                    <td>{{ team.points }}</td>
+                                    <td class="px-1 text-left">{{ team.name }}</td>
+                                    <td class="px-1 text-left">{{ team.points }}</td>
                                 </tr>
                             </tbody>
                         </table>
                     </ClientOnly>
                 </div>
-                
-            </div>
-            <div>
-                <h2 class="pb-3 text-2xl">Navigation</h2>
-                <div class="flex gap-2">
-                    <ClientOnly>
-                        <nuxt-link to="/" target="_blank" class="button" >Zum Spiel</nuxt-link>
-                        <nuxt-link v-for="team in teams" :to="`/teams/${team.name.toLowerCase().replace(' ','-')}`" target="_blank" class="button">{{ team.name }}</nuxt-link>
-                    </ClientOnly>
+                <div class="adminPanels">
+                    <h2 class="pb-3 text-2xl">Navigation</h2>
+                    <div class="flex gap-1 flex-wrap">
+                        <ClientOnly>
+                            <nuxt-link to="/" target="_blank" class="button" >Zum Spiel</nuxt-link>
+                            <nuxt-link v-for="team in teams" :to="`/teams/${team.name.toLowerCase().replace(' ','-')}`" target="_blank" class="button">{{ team.name }}</nuxt-link>
+                        </ClientOnly>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="flex flex-col gap-5 p-5 w-1/3 bg-slate-200 m-10 rounded-lg">
-            <button @click="messages = []">clear Messages</button>
-            <ClientOnly>Websocket: {{ status }} </ClientOnly>
-            <div class="h-full max-h-full overflow-scroll overflow-x-hidden">
-                <div v-for="message in messages"> {{ message }} </div>
+            <div class="adminPanels size-full">
+                <div class="flex gap-5 items-center">
+                    <button @click="messages = []">clear Messages</button>
+                    <ClientOnly>Websocket: {{ status }} </ClientOnly>
+                </div>
+
+                <div class="h-full max-h-full overflow-scroll overflow-x-hidden">
+                    <div v-for="message in messages"> {{ message }} </div>
+                </div>
             </div>
         </div>
     </div>
@@ -186,3 +189,17 @@
         close();
     })
 </script>
+
+
+<!--
+
+
+               
+            </div>
+            <div class="flex gap-10">
+            
+                
+                
+            </div>
+
+-->

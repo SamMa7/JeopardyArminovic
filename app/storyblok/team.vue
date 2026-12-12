@@ -1,12 +1,12 @@
 <template>
-    <div class="flex flex-col gap-10 p-5">
-        <div class="flex flex-col">
+    <div class="flex flex-col gap-10 p-5 mainBG h-screen ">
+        <div class="flex flex-col adminPanels">
             <div>Team Name: {{ team?.name }}</div>
             <div>Team Punkte: {{ team?.points }}</div>
             <div>websocketstatus: {{ status }}</div>
         </div>
         
-        <button :disabled="disableBuzzer ? true : false" @click="click()">BUZZ</button>
+        <button :disabled="disableBuzzer ? true : false" @click="buzz()" class="text-5xl">BUZZ</button>
     </div>
 </template>
 
@@ -30,7 +30,7 @@ import { WebsocketMsg } from '~/util/types';
         },
     });
 
-    const click = () => {
+    const buzz = () => {
         send(`${WebsocketMsg.BUZZED};${team.value?.name}`)
     }
 

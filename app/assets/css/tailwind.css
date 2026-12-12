@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+    @apply text-gray-300;
+}
+
+button, .button {
+    @apply bg-arminBlue bg-opacity-50 px-3 py-2 rounded-md w-fit disabled:bg-gray-600 hover:bg-opacity-90 hover:text-arminGray transition-colors;
+}
+
+input, select {
+    @apply border border-arminGray rounded-md px-4 py-2 text-arminBlack
+}
+
+.adminPanels {
+    @apply bg-arminGray flex flex-col gap-1 p-2 rounded-md;
+}
+
+.mainBG {
+    background-image: url(../media/Jeopardy_Background.webp);
+    @apply bg-cover;
+}
+.category {
+    background-image: url(../media/Jeopardy_Titelfeld.webp);
+    @apply bg-cover flex items-center justify-center cursor-default h-[5.75rem] w-[19.38rem] text-arminGold;
+}
+.question {
+    background-image: url(../media/Jeopardy_Punktefeld.webp);
+    @apply bg-cover flex items-center justify-center w-[18rem] h-[6rem] gap-2 text-arminBlue;
+}
+
+.cam {
+    @apply bg-green-500 aspect-video text-arminBlack;
+}
+
+.overlay {
+    @apply bg-black absolute w-full h-full opacity-80;
+}

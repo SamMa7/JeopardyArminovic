@@ -1,14 +1,14 @@
 <template>
     <div 
-        class="w-full flex items-center justify-center text-lg font-bold rounded-md flex-col"
+        class="question"
         :class="[
-            admin ? 'cursor-pointer' : 'cursor-default',
-            question.clicked ? 'bg-red-300' : 'bg-red-600'
+            admin ? 'cursor-pointer w-[12rem] h-[4rem] hover:scale-105' : 'cursor-default',
+            {'opacity-10' : question.clicked}
         ]"
         @click="!admin || $emit('selectQuestion', question.id)"
     >
         <span>{{ question.points }}</span>
-        <button v-if="admin" @click.stop.prevent="resetClicked(question.id)" class="text-sm p-1 font-extralight">reset</button>
+        <button v-if="admin" @click.stop.prevent="resetClicked(question.id)" class="text-sm p-1">reset</button>
     </div>
 
 </template>
