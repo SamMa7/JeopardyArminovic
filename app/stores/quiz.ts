@@ -12,8 +12,6 @@ export const useQuizStore = defineStore('quiz', () => {
         try{
             const response = await $fetch('https://api.storyblok.com/v2/cdn/stories/game?token=' + storyblokApiToken);
             const data = response.story.content.boards;
-            console.log(response);
-            console.log(data);
 
             quiz.value = data.map((board) => {
                 return {
@@ -64,6 +62,7 @@ export const useQuizStore = defineStore('quiz', () => {
             question.clicked = true;
             currentQuestion.value = question;
         }
+        return question;
     }
     const resetClicked = (id: string | undefined) => {
         const question = findQuestion(id);

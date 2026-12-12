@@ -8,7 +8,7 @@
                         <ClientOnly>
                             <div>
                                 <label class="pr-3">Select Board:</label>
-                                <select v-model="selectedBoard" @change="changeBoard">
+                                <select v-model="activeBoard">
                                     <option v-for="board in quiz" :value="board">{{ board.name }}</option>
                                 </select>
                             </div>
@@ -32,10 +32,12 @@
                             <span>Frage: {{ currentQuestion?.question }}</span>
                             <span>Antwort: {{ currentQuestion?.answer }}</span>
                         </ClientOnly>
-                        <button @click="resetSelectedQuestion()">reset selected Question</button>
-                        <button @click="send(WebsocketMsg.SHOWANSWER)">Show Answer</button>
-                        <button @click="send(`${WebsocketMsg.ANSWERED};right`)">Right</button>
-                        <button @click="send(`${WebsocketMsg.ANSWERED};wrong`)">wrong</button>
+                        <div class="flex flex-wrap gap-2">
+                            <button @click="resetSelectedQuestion()">reset selected Question</button>
+                            <button @click="send(WebsocketMsg.SHOWANSWER)">Show Answer</button>
+                            <button @click="send(`${WebsocketMsg.ANSWERED};right`)">Right</button>
+                            <button @click="send(`${WebsocketMsg.ANSWERED};wrong`)">wrong</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -131,7 +133,6 @@
     const addPointsValue = ref(currentQuestion.value?.points ?? 0);
     const addPointsTeam = ref<Team|undefined>(buzzedTeam.value ?? teams.value[0]);
 
-    const selectedBoard = ref<Board|undefined>(activeBoard.value);
 
     const messages = ref<string[]>([]);
     const toTimeString = (time: number) => {
@@ -161,18 +162,13 @@
         mathematicalSymbol == '-' ? substractPoints(addPointsTeam.value?.name, addPointsValue.value) : addPoints(addPointsTeam.value?.name, addPointsValue.value)
     };
 
-    const changeBoard = () => {
-        if (!selectedBoard.value) return;
-        setActiveBoard(selectedBoard.value?.name)
-    }
-
     const selectQuestion = (questionId: string) => {
         //on Admin Board
         const success = setCurrentQuestion(questionId);
         if(success && currentQuestion.value) {
-            addPointsValue.value = currentQuestion.value.points ?? 0;
+            console.log('test');
+            addPointsValue.value = currentQuestion.value.points || 0;
         }
-        console.log(currentQuestion.value)
         //on Game Board
         send(WebsocketMsg.OPENQUESTION);
     }

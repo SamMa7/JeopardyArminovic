@@ -13,7 +13,6 @@ export const useTeamsStore = defineStore('teams', () => {
 
         try{
             const response = await $fetch('https://api.storyblok.com/v2/cdn/stories?content_type=team&token=' + storyblokApiToken);
-            console.log(response)
             teams.value = response.stories.map((story) => {
                 return {
                     name: story.content.teamName,
