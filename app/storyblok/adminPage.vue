@@ -16,7 +16,7 @@
                                 </select>
                             </ClientOnly>
                         </div>
-                        <h2 class="text-2xl">Aktive Frage</h2>
+                        <h2>Aktive Frage</h2>
                         <ClientOnly>
                             <span>Category: {{ currentQuestion?.category }}</span>
                             <div class="h-full">
@@ -34,7 +34,7 @@
                 </div>
                 
                 <div class="adminPanels col-span-1">
-                    <h2 class="pb-2 text-2xl">Team Controlls</h2>
+                    <h2 class="pb-2">Team Controlls</h2>
                     <ClientOnly>
                         <span>an der Reihe: <TeamsPicker v-model="activeTeam" /></span>
                     </ClientOnly>
@@ -47,7 +47,7 @@
                 </div>
 
                 <div class="adminPanels col-span-1">
-                    <h2 class="pb-2 text-2xl">Punktevergabe</h2>
+                    <h2 class="pb-2">Punktevergabe</h2>
                     <div class="flex gap-1">
                         <TeamsPicker v-model="addPointsTeam" />
                         <input v-model="addPointsValue" type="number" />
@@ -58,7 +58,7 @@
                 </div>
 
                 <div class="adminPanels">
-                    <h2 class="text-2xl">Buzzer</h2>
+                    <h2 class="pb-2">Buzzer</h2>
                     <span>als erstes gebuzzert: {{ buzzedTeam?.name }}</span>
                     <span>Buzzer: {{ disableBuzzer ? 'disabled' : 'active' }}</span>
                     <div class="flex gap-3 flex-wrap">
@@ -69,7 +69,7 @@
                 </div>
         
                 <div class="adminPanels">
-                    <h2 class="text-2xl">Einzel Nachladen</h2>
+                    <h2 class="pb-2">Einzel Nachladen</h2>
                     <div class="flex gap-1">
                         <button @click="initialQuiz">Lade Quiz</button>
                         <button @click="initializeTeams">Lade Teams</button>
@@ -80,7 +80,7 @@
         <div class="flex flex-col gap-5 p-5 w-1/4">
             <div class="grid grid-cols-2 gap-5">
                 <div class="adminPanels">
-                    <h2 class="pb-3 text-2xl">Punktestand</h2>
+                    <h2 class="pb-2"">Punktestand</h2>
                     <ClientOnly>
                         <table>
                             <tbody>
@@ -97,7 +97,7 @@
                     </ClientOnly>
                 </div>
                 <div class="adminPanels">
-                    <h2 class="pb-3 text-2xl">Navigation</h2>
+                    <h2 class="pb-2">Navigation</h2>
                     <div class="flex gap-1 flex-wrap">
                         <ClientOnly>
                             <nuxt-link to="/" target="_blank" class="button" >Zum Spiel</nuxt-link>

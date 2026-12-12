@@ -2,12 +2,12 @@
     <div 
         class="question"
         :class="[
-            admin ? 'cursor-pointer w-[12rem] h-[4rem] hover:scale-105' : 'cursor-default',
+            admin ? 'cursor-pointer w-[12rem] h-[4rem] hover:scale-105 transition-all' : 'cursor-default',
             {'opacity-10' : question.clicked}
         ]"
         @click="!admin || $emit('selectQuestion', question.id)"
     >
-        <span>{{ question.points }}</span>
+        <h3>{{ question.points }}</h3>
         <button v-if="admin" @click.stop.prevent="resetClicked(question.id)" class="text-sm p-1">reset</button>
     </div>
 

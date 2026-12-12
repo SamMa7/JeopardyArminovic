@@ -3,7 +3,7 @@
         class="h-screen flex flex-col max-w-screen mainBG items-center"
     >
         <div class="px-5 py-3">
-            <h1 class="text-3xl">Arminovic Jeopardy</h1>
+            <h1>Arminovic Jeopardy</h1>
         </div> 
         <GameBoard :admin="false" class="grow py-3"/>
         <div class="h-64 py-3 px-5 flex w-screen justify-between max-w-[1800px]">

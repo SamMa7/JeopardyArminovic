@@ -2,12 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url("https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&display=swap");
+
 html {
     @apply text-gray-300;
 }
 
 button, .button {
-    @apply bg-arminBlue bg-opacity-50 px-3 py-2 rounded-md w-fit disabled:bg-gray-600 hover:bg-opacity-90 hover:text-arminGray transition-colors;
+    @apply text-gray-300 bg-arminBlue bg-opacity-50 px-3 py-2 rounded-md w-fit disabled:bg-gray-600 hover:bg-opacity-90 hover:text-arminGray transition-colors;
 }
 
 input, select {
@@ -15,7 +17,7 @@ input, select {
 }
 
 .adminPanels {
-    @apply bg-arminGray flex flex-col gap-1 p-2 rounded-md;
+    @apply bg-arminGray flex flex-col gap-1 p-2 rounded-md text-2xl text-gray-300;
 }
 
 .mainBG {
@@ -24,17 +26,27 @@ input, select {
 }
 .category {
     background-image: url(../media/Jeopardy_Titelfeld.webp);
-    @apply bg-cover flex items-center justify-center cursor-default h-[5.75rem] w-[19.38rem] text-arminGold;
+    @apply bg-cover flex items-center justify-center cursor-default h-[5.75rem] w-[19.38rem];
 }
 .question {
     background-image: url(../media/Jeopardy_Punktefeld.webp);
-    @apply bg-cover flex items-center justify-center w-[18rem] h-[6rem] gap-2 text-arminBlue;
+    @apply bg-cover flex items-center justify-center w-[18rem] h-[6rem] gap-2;
 }
 
 .cam {
-    @apply bg-green-500 aspect-video text-arminBlack;
+    @apply bg-green-500 aspect-video text-arminBlack text-2xl;
 }
 
 .overlay {
     @apply bg-black absolute w-full h-full opacity-80;
+}
+
+h1 {
+    @apply text-8xl;
+}
+h2 {
+    @apply text-4xl text-arminGold;
+}
+h3 {
+    @apply text-3xl text-arminBlue;
 }

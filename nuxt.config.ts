@@ -21,6 +21,7 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
     'pinia-plugin-persistedstate/nuxt',
     '@vueuse/nuxt',
+    "@nuxtjs/google-fonts",
   ],
   css: [
     '~/assets/css/tailwind.css',
@@ -33,4 +34,9 @@ export default defineNuxtConfig({
       storyblokApiToken: process.env.STORYBLOK_DELIVERY_API_TOKEN,
     }
   },
+  googleFonts: {
+    families: {
+      "Nanum Brush Script": [400],
+    },
+  }
 })
