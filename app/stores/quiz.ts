@@ -35,6 +35,7 @@ export const useQuizStore = defineStore('quiz', () => {
             })
             
             activeBoard.value = quiz.value[0];
+            currentQuestion.value = undefined;
         } catch (e) {
             console.log(e)
         }

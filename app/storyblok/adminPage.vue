@@ -49,8 +49,10 @@
                         <span>Team an der Reihe: {{ activeTeam?.name }}</span>
                     </ClientOnly>
                     <div class="flex flex-wrap gap-3">
-                        <button @click="setActiveTeamOrNext(0)">setFirst Team</button>
-                        <button @click="setActiveTeamOrNext()">next Team</button>
+                        <button @click="setActiveTeam(undefined)">reset Active Team</button>
+                        <button @click="setActiveTeam(0)">setFirst Team</button>
+                        <button @click="setNextActiveTeam(true)">next Team</button>
+                        <button @click="setNextActiveTeam(false)">previous Team</button>
                     </div>
                     <div>
                         <label>Manuel wählen: </label>
@@ -116,7 +118,7 @@
 
     const teamsStore = useTeamsStore();
     const { teams, activeTeam, buzzedTeam, disableBuzzer } = storeToRefs(teamsStore);
-    const { initializeTeams, resetPoints, addPoints, substractPoints, setBuzzedTeam, setActiveTeamOrNext } = teamsStore;
+    const { initializeTeams, resetPoints, addPoints, substractPoints, setBuzzedTeam, setActiveTeam, setNextActiveTeam } = teamsStore;
 
     const quizStore = useQuizStore();
     const { activeBoard, quiz, currentQuestion } = storeToRefs(quizStore);

@@ -21,6 +21,10 @@ export const useTeamsStore = defineStore('teams', () => {
                     points: 0,
                 }
             });
+
+            activeTeam.value = teams.value[0];
+            buzzedTeam.value = undefined;
+            disableBuzzer.value = false;
         } catch (e) {
             console.log(e)
         }
@@ -55,19 +59,32 @@ export const useTeamsStore = defineStore('teams', () => {
         return true;
     }
 
-    const setActiveTeamOrNext = (index?: number) => {
+    const setActiveTeam = (index?: number | undefined) => {
+        if(index === undefined) {
+            activeTeam.value = undefined;
+        }
+
         if(index !== undefined) {
             activeTeam.value = teams.value[index];
             return;
         }
+    };
+
+    const setNextActiveTeam = (forwards: boolean) => {
         const indexActiveTeam = teams.value.findIndex((team) => team.name === activeTeam.value?.name);
-        if(indexActiveTeam < 0 || indexActiveTeam === teams.value.length-1) {
+        const newIndex = forwards ? indexActiveTeam+1 : indexActiveTeam-1;
+
+        if(newIndex >= teams.value.length) {
             activeTeam.value = teams.value[0];
             return;
         }
-        //otherwise next Team
-        activeTeam.value = teams.value[indexActiveTeam+1];
-    } 
+        if(newIndex < 0) {
+            activeTeam.value = teams.value[teams.value.length-1];
+            return;
+        }
+        
+        activeTeam.value = teams.value[newIndex];
+    }; 
 
     const resetPoints = () => {
         teams.value = teams.value.map((team) => {
@@ -78,7 +95,7 @@ export const useTeamsStore = defineStore('teams', () => {
         })
     };
 
-    return {teams, activeTeam, buzzedTeam, disableBuzzer, initializeTeams, getTeamByName, addPoints, substractPoints, setBuzzedTeam, setActiveTeamOrNext, resetPoints};
+    return {teams, activeTeam, buzzedTeam, disableBuzzer, initializeTeams, getTeamByName, addPoints, substractPoints, setBuzzedTeam, setActiveTeam, setNextActiveTeam, resetPoints};
 }, {
     persist: {storage: piniaPluginPersistedstate.localStorage()},
     share: {enable: true}
