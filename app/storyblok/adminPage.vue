@@ -32,6 +32,9 @@
                             <span>Antwort: {{ currentQuestion?.answer }}</span>
                         </ClientOnly>
                         <button @click="resetSelectedQuestion()">reset selected Question</button>
+                        <button @click="send(WebsocketMsg.SHOWANSWER)">Show Answer</button>
+                        <button @click="send(`${WebsocketMsg.ANSWERED};right`)">Right</button>
+                        <button @click="send(`${WebsocketMsg.ANSWERED};wrong`)">wrong</button>
                     </div>
                 </div>
             </div>
@@ -169,9 +172,11 @@
             addPointsValue.value = currentQuestion.value?.points ?? 0;
         }
         //on Game Board
+        send(WebsocketMsg.OPENQUESTION);
     }
 
     const resetSelectedQuestion = () => {
+        send(WebsocketMsg.RESETQUESTION);
         addPointsValue.value = 0;
         setCurrentQuestion(undefined);
     };

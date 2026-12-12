@@ -24,18 +24,34 @@
                 </div>
             </ClientOnly>
         </div>
+        <Modal :show-modal="showModal">
+            <div 
+                class="bg-white fixed top-2/4 left-2/4 -translate-x-1/2 -translate-y-1/2 size-2/3 rounded-md items-center justify-center flex flex-col gap-10 border-4"
+                :class="{ 
+                        'border-red-500': userAnswer == 'wrong',
+                        'border-green-500': userAnswer == 'right',
+                    }"
+            > 
+                <div class="text-center text-8xl">{{ currentQuestion?.question }}</div>
+                <div v-if="showAnswer" class="text-center text-xl">{{ currentQuestion?.answer }}</div>
+            </div>
+        </Modal>
     </div>
 </template>
 
 <script setup lang="ts">
+import Modal from '~/components/modal.vue';
 import { WebsocketMsg, type Question } from '~/util/types';
 
     const teamsStore = useTeamsStore();
     const { teams, activeTeam, buzzedTeam } = storeToRefs(teamsStore);
 
+    const quizStore = useQuizStore();
+    const { currentQuestion } = storeToRefs(quizStore);
+
     const showModal = ref(false);
     const showAnswer = ref(false);
-    const answeredRight = ref<undefined|true|false>(undefined);
+    const userAnswer = ref<undefined|'right'|'wrong'>(undefined);
 
     const isBuzzedTeam = (teamName: string) => teamName === buzzedTeam.value?.name;
     const isActiveTeam = (teamName: string) => teamName === activeTeam.value?.name && !isBuzzedTeam(teamName);
@@ -43,7 +59,7 @@ import { WebsocketMsg, type Question } from '~/util/types';
     const resetSelectedQuestion = () => {
         showAnswer.value = false;
         showModal.value = false;
-        answeredRight.value = undefined;
+        userAnswer.value = undefined;
     }
 
     const {open, close, send} = useWebSocket(`/ws/websocket`, {
@@ -59,17 +75,14 @@ import { WebsocketMsg, type Question } from '~/util/types';
 
             switch (values[0] as WebsocketMsg) {
                 case WebsocketMsg.OPENQUESTION:
+                    resetSelectedQuestion()
                     showModal.value = true;
                     return;
                 case WebsocketMsg.SHOWANSWER:
                     showAnswer.value = true;
                     return;
-                case WebsocketMsg.RIGHT:
-                    answeredRight.value = true;
-                    showAnswer.value = true;
-                    return;
-                case WebsocketMsg.WRONG:
-                    answeredRight.value = false;
+                case WebsocketMsg.ANSWERED:
+                    userAnswer.value = values[1];
                     showAnswer.value = true;
                     return;
                 case WebsocketMsg.RESETQUESTION:
