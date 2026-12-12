@@ -3,7 +3,7 @@
         <h2 class="text-center py-3 px-2 bg-purple-600 text-xl font-semibold cursor-default">{{ category.header }}</h2>
         <div :class="`grid grid-rows-${questionCols} gap-3 grow`">
             <template v-for="question in category.questions">
-                <Question :question="question" @select-question="(question) => $emit('selectQuestion', question)" :clickable="clickable"/>
+                <Question :question="question" @select-question="(question) => $emit('selectQuestion', question)" :admin="admin"/>
             </template>
         </div>
     </div>
@@ -15,7 +15,7 @@ import type { Category } from '~/util/types';
     defineProps<{
         category: Category;
         questionCols: number;
-        clickable: Boolean;
+        admin: Boolean;
     }>();
 
     defineEmits<{

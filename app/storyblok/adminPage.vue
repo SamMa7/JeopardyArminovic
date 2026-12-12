@@ -13,7 +13,7 @@
                                 </select>
                             </div>
                         </ClientOnly>
-                        <GameBoard :clickable="true" @select-question="(question) => selectQuestion(question)" class=" max-w-[500px]"/>
+                        <GameBoard :admin="true" @select-question="(question) => selectQuestion(question)" class=" max-w-[500px]"/>
                     </div>
                     <div class="flex flex-col gap-2"> 
                         <h2 class="text-2xl">Team</h2>
@@ -28,6 +28,7 @@
             
                         <h2 class="text-2xl">Aktive Frage</h2>
                         <ClientOnly>
+                            <span>Category: {{ currentQuestion?.category }}</span>
                             <span>Frage: {{ currentQuestion?.question }}</span>
                             <span>Antwort: {{ currentQuestion?.answer }}</span>
                         </ClientOnly>
@@ -168,9 +169,10 @@
     const selectQuestion = (questionId: string) => {
         //on Admin Board
         const success = setCurrentQuestion(questionId);
-        if(success) {
-            addPointsValue.value = currentQuestion.value?.points ?? 0;
+        if(success && currentQuestion.value) {
+            addPointsValue.value = currentQuestion.value.points ?? 0;
         }
+        console.log(currentQuestion.value)
         //on Game Board
         send(WebsocketMsg.OPENQUESTION);
     }

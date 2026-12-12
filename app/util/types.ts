@@ -4,6 +4,7 @@ export type Question = {
     answer: string,
     points: number,
     clicked?: boolean,
+    category: string,
 }
 
 export type Category = {

@@ -24,6 +24,7 @@ export const useQuizStore = defineStore('quiz', () => {
                             questions: category.questions.map((question) => {
                                 return {
                                     ...question,
+                                    category: category.header,
                                     id: question._uid,
                                     clicked: false,
                                     points: Number(question.points)
@@ -47,19 +48,29 @@ export const useQuizStore = defineStore('quiz', () => {
         activeBoard.value = findBoard;
     }
 
-    const setCurrentQuestion = (id: string | undefined): Boolean => {
+    const findQuestion = (id: string | undefined) => {
+        if(!activeBoard) return;
+        const questions = activeBoard.value?.categories.flatMap((cat) => cat.questions);
+        return questions?.find(question => question.id === id);
+    }
+
+    const setCurrentQuestion = (id: string | undefined) => {
         if(id === undefined) {
             currentQuestion.value = undefined;
             return false;
         }
-        return !!activeBoard.value?.categories.find(Category => {
-            const foundQuestion = Category.questions.find(question => question.id === id);
-            if(foundQuestion) currentQuestion.value = foundQuestion;
-            return foundQuestion;
-        });
+        const question = findQuestion(id);
+        if(question) {
+            question.clicked = true;
+            currentQuestion.value = question;
+        }
+    }
+    const resetClicked = (id: string | undefined) => {
+        const question = findQuestion(id);
+        if(question) question.clicked = false;
     }
 
-    return {quiz, activeBoard, currentQuestion, initialQuiz, setActiveBoard, setCurrentQuestion};
+    return {quiz, activeBoard, currentQuestion, initialQuiz, setActiveBoard, setCurrentQuestion, resetClicked};
 }, {
     persist: {storage: piniaPluginPersistedstate.localStorage()},
     share: {enable: true}

@@ -3,7 +3,7 @@
         <div class="px-5 py-3">
             <h1 class="text-3xl">Arminovic Jeopardy</h1>
         </div> 
-        <GameBoard :clickable="false"/>
+        <GameBoard :admin="false"/>
         <div class="h-64 bg-green-500 py-3 px-5 flex w-screen justify-between">
                 <div 
                     class="bg-white aspect-video" 

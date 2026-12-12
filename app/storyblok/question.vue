@@ -1,10 +1,14 @@
 <template>
     <div 
-        class=" bg-red-600 w-full flex items-center justify-center text-lg font-bold rounded-md"
-        :class=" clickable ? 'cursor-pointer' : 'cursor-default'"
-        @click="!clickable || $emit('selectQuestion', question.id)"
+        class="w-full flex items-center justify-center text-lg font-bold rounded-md flex-col"
+        :class="[
+            admin ? 'cursor-pointer' : 'cursor-default',
+            question.clicked ? 'bg-red-300' : 'bg-red-600'
+        ]"
+        @click="!admin || $emit('selectQuestion', question.id)"
     >
-        {{ question.points }}
+        <span>{{ question.points }}</span>
+        <button v-if="admin" @click.stop.prevent="resetClicked(question.id)" class="text-sm p-1 font-extralight">reset</button>
     </div>
 
 </template>
@@ -12,9 +16,12 @@
 <script setup lang="ts">
     import type { Question } from '~/util/types';
 
+    const quizStore = useQuizStore(); 
+    const { resetClicked } = quizStore;
+
     defineProps<{
         question: Question;
-        clickable: Boolean;
+        admin: Boolean;
     }>();
     
         defineEmits<{
