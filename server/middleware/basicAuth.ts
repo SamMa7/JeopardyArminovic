@@ -8,6 +8,7 @@ const safeEqual = (a: string, b: string) => {
 };
 
 export default defineEventHandler((event) => {
+    if(event.path === '/health') return;
     const { basicAuthUser, basicAuthPassword } = useRuntimeConfig();
 
     // bypass if basic auth is not configured
