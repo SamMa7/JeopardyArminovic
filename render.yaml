@@ -7,7 +7,7 @@ services:
       runtime: node
       plan: free
       region: frankfurt
-      buildCommand: npx --yes bun install --frozen-lockfile && npx --yes bun run build
+      buildCommand: npx --yes pnpm install --frozen-lockfile && npx --yes pnpm run build
       startCommand: node .output/server/index.mjs
       healthCheckPath: /health
       envVars:
