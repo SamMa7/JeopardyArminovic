@@ -138,16 +138,12 @@
 
 
     const messages = ref<string[]>([]);
-    const toTimeString = (time: number) => {
-        return String(time).padStart(2, '0')
-    }
     const { status, send, open, close } = useWebSocket(`/ws/websocket`, {
         onMessage(ws, event) {
             const message = event.data;
 
-            const timestamp = new Date(event.timeStamp);
-            const timeString = `${toTimeString(timestamp.getHours())}:${toTimeString(timestamp.getMinutes())}:${toTimeString(timestamp.getSeconds())}`
-            messages.value.push(`${timeString}: ${message}`);
+            const timeString = useDateFormat(useNow(), 'HH:mm:ss', {locales: 'de'})
+            messages.value.push(`${timeString.value}: ${message}`);
             
             const values = message.replace(' ', '').split(';');
 

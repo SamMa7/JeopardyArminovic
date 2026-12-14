@@ -100,3 +100,7 @@ import { WebsocketMsg, type Question } from '~/util/types';
         close();
     })
 </script>
+
+
+<!--useAnimation-->
+<!--useSound-->
