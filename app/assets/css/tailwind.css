@@ -21,16 +21,13 @@ input, select {
 }
 
 .mainBG {
-    background-image: url(../media/Jeopardy_Background.webp);
-    @apply bg-cover;
+    @apply bg-cover bg-[url(../media/Jeopardy_Background.webp)];
 }
 .category {
-    background-image: url(../media/Jeopardy_Titelfeld.webp);
-    @apply bg-cover flex items-center justify-center cursor-default h-[5.75rem] w-[19.38rem];
+    @apply bg-cover flex items-center justify-center cursor-default h-[5.75rem] w-[19.38rem] bg-[url(../media/Jeopardy_Titelfeld.webp)];
 }
 .question {
-    background-image: url(../media/Jeopardy_Punktefeld.webp);
-    @apply bg-cover flex items-center justify-center w-[18rem] h-[6rem] gap-2;
+    @apply bg-cover flex items-center justify-center w-[18rem] h-[6rem] gap-2 bg-[url(../media/Jeopardy_Punktefeld.webp)] ;
 }
 
 .cam {
