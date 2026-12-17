@@ -29,4 +29,6 @@ export enum WebsocketMsg {
     ANSWERED = 'answered',
     SHOWANSWER = 'showAnswer',
     BUZZED = 'buzzed',
+    CONNECT= 'connected',
+    DISCONNECT = 'disconnected',
 }

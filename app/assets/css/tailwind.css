@@ -16,8 +16,8 @@ input, select {
     @apply border border-arminGray rounded-md px-4 py-2 text-arminBlack
 }
 
-.adminPanels {
-    @apply bg-arminGray flex flex-col gap-1 p-2 rounded-md text-lg text-gray-300;
+.panel {
+    @apply bg-arminGray flex flex-col gap-2 p-2 rounded-md text-lg text-gray-300;
 }
 
 .mainBG {

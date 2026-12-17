@@ -23,10 +23,10 @@ import { WebsocketMsg } from '~/util/types';
 
     const { status, send, open, close } = useWebSocket(`/ws/websocket`, {
         onConnected(ws) {
-            send(`Team ${team.value?.name} ist Connected`)
+            send(`${WebsocketMsg.CONNECT}; ${team.value?.name}`)
         },
         onDisconnected(ws) {
-            send(`Team ${team.value?.name} ist Disconnected`)
+            send(`${WebsocketMsg.DISCONNECT}; ${team.value?.name}`)
         },
     });
 

@@ -64,10 +64,10 @@ import { WebsocketMsg, type Question } from '~/util/types';
 
     const {open, close, send} = useWebSocket(`/ws/websocket`, {
         onConnected(ws) {
-            send(`Quiz ist Connected`)
+            send(`${WebsocketMsg.CONNECT};Quiz`)
         },
         onDisconnected(ws) {
-            send(`Quiz ist Disconnected`)
+            send(`${WebsocketMsg.DISCONNECT};Quiz`)
         },
         onMessage(ws, event) {
             const message = event.data;

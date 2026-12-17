@@ -2,12 +2,12 @@
     <div class="flex h-screen overflow-hidden mainBG">
 
         <div class="flex flex-col gap-10 p-5 w-3/4">
-            <div class="grid grid-cols-3 gap-5">
+            <div class="grid grid-cols-3 gap-8">
                 <div class=" col-span-2 gap-3">
                     <GameBoard :admin="true" @select-question="(question) => selectQuestion(question)"/>
                 </div>
-                <div class="adminPanels justify-between col-span-1">
-                    <div class="flex flex-col gap-1 h-full">
+                <div class="panel justify-between col-span-1">
+                    <div class="flex flex-col gap-2 h-full">
                         <div>
                             <ClientOnly>
                                 <h2 class="pr-3 float-left">Board Wählen:</h2>
@@ -25,52 +25,52 @@
                             </div>
                         </ClientOnly>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button @click="resetSelectedQuestion()">reset Frage</button>
+                    <div class="flex flex-wrap gap-x-4 gap-y-2">
+                        <button @click="resetSelectedQuestion()">Frage zurücksetzen</button>
                         <button @click="send(WebsocketMsg.SHOWANSWER)">Antwort anzeigen</button>
-                        <button @click="send(`${WebsocketMsg.ANSWERED};right`)">Right</button>
-                        <button @click="send(`${WebsocketMsg.ANSWERED};wrong`)">wrong</button>
+                        <button @click="send(`${WebsocketMsg.ANSWERED};right`)">richtig beantwortet</button>
+                        <button @click="send(`${WebsocketMsg.ANSWERED};wrong`)">flasch beantwortet</button>
                     </div>
                 </div>
                 
-                <div class="adminPanels col-span-1">
-                    <h2 class="pb-2">Team Controlls</h2>
+                <div class="panel col-span-1">
+                    <h2 lass="pb-2">Team Controlls</h2>
                     <ClientOnly>
                         <span>an der Reihe: <TeamsPicker v-model="activeTeam" /></span>
                     </ClientOnly>
-                    <div class="flex flex-wrap gap-1">
-                        <button @click="setActiveTeam(undefined)">reset Active Team</button>
-                        <button @click="setActiveTeam(0)">setFirst Team</button>
-                        <button @click="setNextActiveTeam(true)">next Team</button>
-                        <button @click="setNextActiveTeam(false)">previous Team</button>
+                    <div class="flex flex-wrap gap-x-4 gap-y-2">
+                        <button @click="setActiveTeam(undefined)">Aktive Team zurücksetzen</button>
+                        <button @click="setActiveTeam(0)">erstes Team aktiv setzen</button>
+                        <button @click="setNextActiveTeam(true)">nächstes Team</button>
+                        <button @click="setNextActiveTeam(false)">vorheriges Team</button>
                     </div>
                 </div>
 
-                <div class="adminPanels col-span-1">
-                    <h2 class="pb-2">Punktevergabe</h2>
+                <div class="panel col-span-1">
+                    <h2 lass="pb-2">Punktevergabe</h2>
                     <div class="flex gap-1">
                         <TeamsPicker v-model="addPointsTeam" />
                         <input v-model="addPointsValue" type="number" />
                         <button @click="points('+')" class="text-xl">+</button>
                         <button @click="points('-')" class="text-xl">-</button>
                     </div>
-                    <button @click="() => {resetPoints(); resetPoints}">reset ALL points</button>
+                    <button @click="() => {resetPoints(); resetPoints}">ALLE punkte zurücksetzen</button>
                 </div>
 
-                <div class="adminPanels">
+                <div class="panel col-span-1">
                     <h2 class="pb-2">Buzzer</h2>
                     <span>als erstes gebuzzert: {{ buzzedTeam?.name }}</span>
                     <span>Buzzer: {{ disableBuzzer ? 'disabled' : 'active' }}</span>
-                    <div class="flex gap-3 flex-wrap">
-                        <button @click="setBuzzedTeam(undefined)">reset Buzzed Team</button>
-                        <button @click="() => disableBuzzer = true">disable Buzzer</button>
-                        <button @click="() => disableBuzzer = false">activate Buzzer</button>
+                    <div class="flex flex-wrap gap-x-4 gap-y-2">
+                        <button @click="setBuzzedTeam(undefined)">Buzzed Team zurücksetzen</button>
+                        <button @click="() => disableBuzzer = true">Buzzer deaktivieren</button>
+                        <button @click="() => disableBuzzer = false">Buzzer aktivieren</button>
                     </div>
                 </div>
         
-                <div class="adminPanels">
+                <div class="panel col-span-1">
                     <h2 class="pb-2">Einzel Nachladen</h2>
-                    <div class="flex gap-1">
+                    <div class="flex flex-wrap gap-x-4 gap-y-2">
                         <button @click="initialQuiz">Lade Quiz</button>
                         <button @click="initializeTeams">Lade Teams</button>
                     </div>
@@ -79,7 +79,7 @@
         </div>
         <div class="flex flex-col gap-5 p-5 w-1/4">
             <div class="grid grid-cols-2 gap-5">
-                <div class="adminPanels">
+                <div class="panel col-span-1">
                     <h2 class="pb-2"">Punktestand</h2>
                     <ClientOnly>
                         <table>
@@ -96,9 +96,9 @@
                         </table>
                     </ClientOnly>
                 </div>
-                <div class="adminPanels">
+                <div class="panel col-span-1">
                     <h2 class="pb-2">Navigation</h2>
-                    <div class="flex gap-1 flex-wrap">
+                    <div class="flex gap-2 flex-wrap">
                         <ClientOnly>
                             <nuxt-link to="/" target="_blank" class="button" >Zum Spiel</nuxt-link>
                             <nuxt-link v-for="team in teams" :to="`/teams/${team.name.toLowerCase().replace(' ','-')}`" target="_blank" class="button">{{ team.name }}</nuxt-link>
@@ -106,13 +106,13 @@
                     </div>
                 </div>
             </div>
-            <div class="adminPanels size-full">
+            <div class="panel size-full">
                 <div class="flex gap-5 items-center">
-                    <button @click="messages = []">clear Messages</button>
+                    <button @click="messages = []">Nachrichten Leeren</button>
                     <ClientOnly>Websocket: {{ status }} </ClientOnly>
                 </div>
 
-                <div class="h-full max-h-full overflow-scroll overflow-x-hidden">
+                <div class="h-full max-h-full overflow-scroll overflow-x-hidden flex flex-col gap-y-2">
                     <div v-for="message in messages"> {{ message }} </div>
                 </div>
             </div>
@@ -123,7 +123,7 @@
 <script setup lang="ts">
     import { useWebSocket } from '@vueuse/core'
     import TeamsPicker from '~/components/teamsPicker.vue';
-    import { WebsocketMsg, type Board, type Team } from '~/util/types';
+    import { WebsocketMsg } from '~/util/types';
 
     const teamsStore = useTeamsStore();
     const { teams, activeTeam, buzzedTeam, disableBuzzer } = storeToRefs(teamsStore);
@@ -145,16 +145,14 @@
     const { status, send, open, close } = useWebSocket(`/ws/websocket`, {
         onMessage(ws, event) {
             const message = event.data;
+            const values = message.replace(' ', '').split(';');
 
             const timeString = useDateFormat(useNow(), 'HH:mm:ss', {locales: 'de'})
             messages.value.push(`${timeString.value}: ${message}`);
-            
-            const values = message.replace(' ', '').split(';');
-
+        
             if(values[0] != WebsocketMsg.BUZZED || disableBuzzer.value) return;
             const success = setBuzzedTeam(values[1]);
             if(success) {
-                addPointsTeam.value = buzzedTeam.value;
                 disableBuzzer.value = true;
             }
         },
