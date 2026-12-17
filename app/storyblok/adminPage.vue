@@ -75,6 +75,11 @@
                         <button @click="initializeTeams">Lade Teams</button>
                     </div>
                 </div>
+
+                <div class="panel col-span-1">
+                    <h2 class="pb-2">Andere</h2>
+                    <button @click="logout()">Logout</button>
+                </div>
             </div>
         </div>
         <div class="flex flex-col gap-5 p-5 w-1/4">
@@ -109,7 +114,7 @@
             <div class="panel size-full">
                 <div class="flex gap-5 items-center">
                     <button @click="messages = []">Nachrichten Leeren</button>
-                    <ClientOnly>Websocket: {{ status }} </ClientOnly>
+                    <ClientOnly>status: {{ wsStatusToString(status) }} </ClientOnly>
                 </div>
 
                 <div class="h-full max-h-full overflow-scroll overflow-x-hidden flex flex-col gap-y-2">
@@ -123,6 +128,7 @@
 <script setup lang="ts">
     import { useWebSocket } from '@vueuse/core'
     import TeamsPicker from '~/components/teamsPicker.vue';
+import { wsStatusToString } from '~/util/helper';
     import { WebsocketMsg } from '~/util/types';
 
     const teamsStore = useTeamsStore();
@@ -132,6 +138,9 @@
     const quizStore = useQuizStore();
     const { activeIndex, quiz, currentQuestion } = storeToRefs(quizStore);
     const { initialQuiz, setCurrentQuestion } = quizStore;
+
+    const authStore = useAuthStore();
+    const { logout } = authStore;
 
     const addPointsValue = ref(currentQuestion.value?.points ?? 0);
     const addPointsTeam = computed(() => {

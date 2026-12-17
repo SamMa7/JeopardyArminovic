@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import type { errorType } from '~/util/types';
 
 export const useAuthStore = defineStore('auth', () => {
-    const user = ref<string | undefined | 'admin'>();
+    const user = ref<string | undefined | 'ArminAdmin'>();
 
     const getPasswords = async () => {
         const storyblokApiToken = useRuntimeConfig().public.storyblokApiToken;
@@ -16,15 +16,15 @@ export const useAuthStore = defineStore('auth', () => {
         return teams;
     }
 
-    const login = async (userName: string, userPassword: string): Promise<{ login: boolean; reason?: errorType; team?: 'admin' | string; }> => {
+    const login = async (userName: string, userPassword: string): Promise<{ login: boolean; reason?: errorType; team?: 'ArminAdmin' | string; }> => {
         const { basicAuthUser, basicAuthPassword } = useRuntimeConfig().public;
         console.log(basicAuthUser);
         console.log(userName);
 
         if(userName == basicAuthUser) {
             if(basicAuthPassword !== userPassword) return {login: false, reason: 'password'};
-            user.value = 'Admin';
-            return {login: true, team: 'admin'};
+            user.value = 'ArminAdmin';
+            return {login: true, team: 'ArminAdmin'};
         }
 
         const teams = await getPasswords();
@@ -42,6 +42,7 @@ export const useAuthStore = defineStore('auth', () => {
 
     const logout = () => {
         user.value = undefined;
+        navigateTo('/login');
     };
 
     return {user, login, logout};

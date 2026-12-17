@@ -50,7 +50,7 @@ const tryLogIn = async () => {
         navigateTo('/');
         return;
     };
-    navigateTo(check.team == 'admin' ? '/admin' : `teams/${check.team.toLowerCase().replace(' ','-')}`);
+    navigateTo(check.team == 'ArminAdmin' ? '/admin' : `teams/${check.team.toLowerCase().replace(' ','-')}`);
 };
 
 </script>
