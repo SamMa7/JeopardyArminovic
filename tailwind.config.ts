@@ -19,8 +19,6 @@ export default <Partial<Config>>{
             }
         },
         fontFamily: {
-            sans: ['Nanum Brush Script', 'sans'],
-            serif: ['Nanum Brush Script', 'sans-serif'],
             headline: ['Nanum Brush Script', 'cursive'],
         },
     }

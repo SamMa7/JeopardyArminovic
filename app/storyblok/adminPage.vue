@@ -10,7 +10,7 @@
                     <div class="flex flex-col gap-1 h-full">
                         <div>
                             <ClientOnly>
-                                <label class="pr-3">Board Wählen:</label>
+                                <h2 class="pr-3 float-left">Board Wählen:</h2>
                                 <select v-model="activeIndex">
                                     <option v-for="(board, _index) in quiz" :value="_index">{{ board.name }}</option>
                                 </select>
