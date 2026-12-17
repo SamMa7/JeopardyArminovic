@@ -1,5 +1,5 @@
 <template>
-    <div class="flex h-screen overflow-hidden mainBG">
+    <div class="flex h-screen mainBG">
 
         <div class="flex flex-col gap-10 p-5 w-3/4">
             <div class="grid grid-cols-3 gap-8">
@@ -140,7 +140,6 @@
         return teams.value[0];
     })
 
-
     const messages = ref<string[]>([]);
     const { status, send, open, close } = useWebSocket(`/ws/websocket`, {
         onMessage(ws, event) {
@@ -181,7 +180,8 @@
     };
 
     onMounted(() => {
-        open()
+        if(!quiz.value.length) initialQuiz();
+        open();
     })
     onUnmounted(() => {
         close();

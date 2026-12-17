@@ -1,11 +1,14 @@
 <script setup>
-const slug = useRoute().params.slug;
 
+definePageMeta({middleware: ['auth']});
+
+const slug = useRoute().params.slug;
 const { story } = await useAsyncStoryblok(slug && slug.length > 0 ? slug.join("/") : "game", {
     api: {
         version: "draft",
     },
 });
+
 </script>
 
 <template>

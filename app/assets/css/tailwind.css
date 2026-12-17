@@ -17,7 +17,7 @@ input, select {
 }
 
 .panel {
-    @apply bg-arminGray flex flex-col gap-2 p-2 rounded-md text-lg text-gray-300;
+    @apply bg-arminGray flex flex-col gap-2 px-5 py-2 rounded-md text-lg text-gray-300;
 }
 
 .mainBG {
@@ -39,7 +39,7 @@ input, select {
 }
 
 h1 {
-    @apply text-8xl font-headline;
+    @apply text-8xl text-arminGold font-headline;
 }
 h2 {
     @apply text-4xl text-arminGold font-headline;

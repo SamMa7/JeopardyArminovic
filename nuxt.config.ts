@@ -28,9 +28,9 @@ export default defineNuxtConfig({
     '~/assets/css/animations.css',
   ],
   runtimeConfig: {
-    basicAuthUser: '',    // via NUXT_BASIC_AUTH_USER
-    basicAuthPassword: '', // via NUXT_BASIC_AUTH_PASSWORD
     public: {
+      basicAuthUser: '',    // via NUXT_BASIC_AUTH_USER
+      basicAuthPassword: '', // via NUXT_BASIC_AUTH_PASSWORD
       storyblokApiToken: process.env.STORYBLOK_DELIVERY_API_TOKEN,
     }
   },
@@ -38,5 +38,5 @@ export default defineNuxtConfig({
     families: {
       "Nanum Brush Script": [400],
     },
-  }
+  },
 })

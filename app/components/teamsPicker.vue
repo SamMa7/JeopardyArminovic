@@ -11,6 +11,11 @@
 
     const teamsStore = useTeamsStore();
     const { teams } = storeToRefs(teamsStore);
+    const {initializeTeams} = teamsStore;
 
     const model = defineModel<Team|undefined>();
+
+    onMounted(() => {
+        if(!teams.value.length) initializeTeams();
+    })
 </script>

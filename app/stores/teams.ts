@@ -16,10 +16,9 @@ export const useTeamsStore = defineStore('teams', () => {
             teams.value = response.stories.map((story) => {
                 return {
                     name: story.content.teamName,
-                    password: story.content.password,
                     points: 0,
                 }
-            });
+            }) as Team[];
 
             activeTeam.value = teams.value[0];
             buzzedTeam.value = undefined;
@@ -30,6 +29,7 @@ export const useTeamsStore = defineStore('teams', () => {
     };
 
     const getTeamByName = (teamName: string) => {
+        if(!teams.value.length) initializeTeams();
         return teams.value.find((team) => team.name === teamName);
     }
 

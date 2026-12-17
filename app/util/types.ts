@@ -19,7 +19,6 @@ export type Board = {
 
 export type Team = {
     name: string,
-    password: string,
     points: number,
 }
 
@@ -32,3 +31,5 @@ export enum WebsocketMsg {
     CONNECT= 'connected',
     DISCONNECT = 'disconnected',
 }
+
+export type errorType = 'username' | 'password' | 'booth' | 'server';

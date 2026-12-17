@@ -8,6 +8,7 @@ export const useQuizStore = defineStore('quiz', () => {
     const activeBoard = computed(() => quiz.value[activeIndex.value]);
 
     const initialQuiz = async () => {
+        console.log('inital Quiz');
         const storyblokApiToken = useRuntimeConfig().public.storyblokApiToken;
 
         try{
@@ -32,7 +33,7 @@ export const useQuizStore = defineStore('quiz', () => {
                         }
                     })
                 }
-            })
+            }) as Board[];
             
             activeIndex.value = 0;
             currentQuestion.value = undefined;

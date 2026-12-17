@@ -1,14 +1,18 @@
 import { Buffer } from 'node:buffer';
 import { timingSafeEqual } from 'node:crypto';
 
-const safeEqual = (a: string, b: string) => {
+/* const safeEqual = (a: string, b: string) => {
     const left = Buffer.from(a);
     const right = Buffer.from(b);
     return left.length === right.length && timingSafeEqual(left, right);
-};
+}; */
 
 export default defineEventHandler((event) => {
     if(event.path === '/health') return;
+
+    
+
+    /* 
     const { basicAuthUser, basicAuthPassword } = useRuntimeConfig();
 
     // bypass if basic auth is not configured
@@ -29,5 +33,5 @@ export default defineEventHandler((event) => {
     }
 
     setResponseHeader(event, 'WWW-Authenticate', 'Basic realm="ACCESS CONTROL"');
-    throw createError({ statusCode: 401, statusMessage: 'Unauthorized' });
+    throw createError({ statusCode: 401, statusMessage: 'Unauthorized' }); */
 });
