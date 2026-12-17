@@ -134,7 +134,11 @@
     const { initialQuiz, setCurrentQuestion } = quizStore;
 
     const addPointsValue = ref(currentQuestion.value?.points ?? 0);
-    const addPointsTeam = ref<Team|undefined>(buzzedTeam.value ?? teams.value[0]);
+    const addPointsTeam = computed(() => {
+        if(buzzedTeam.value) return buzzedTeam.value;
+        if(activeTeam.value) return activeTeam.value;
+        return teams.value[0];
+    })
 
 
     const messages = ref<string[]>([]);
