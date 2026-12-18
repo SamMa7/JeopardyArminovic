@@ -28,31 +28,30 @@ export const useTeamsStore = defineStore('teams', () => {
         }
     };
 
-    const getTeamByName = (teamName: string) => {
-        if(!teams.value.length) initializeTeams();
+    const getTeamByName = async (teamName: string) => {
+        if(!teams.value.length) await initializeTeams();
         return teams.value.find((team) => team.name === teamName);
     }
 
-    const addPoints = (teamName: string, points: number) => {
-        const team = getTeamByName(teamName);
+    const updateTeamPoints = async (teamName: string, points: number, mathematicalSymbol?: '+'|'-') => {
+        const team = await getTeamByName(teamName);
         if(!team) return;
-        team.points = team.points + points;
-        
+
+        if(!mathematicalSymbol) {
+            team.points = points;
+            return team;
+        }
+        team.points =  mathematicalSymbol == '-' ? team.points - points : team.points + points;
+        return team;
     }
 
-    const substractPoints = (teamName: string, points: number) => {
-        const team = getTeamByName(teamName);
-        if(!team) return;
-        team.points = team.points - points;
-    }
-
-    const setBuzzedTeam = (teamName: string| undefined) => {
+    const setBuzzedTeam = async (teamName: string| undefined) => {
         if(teamName === undefined) {
             buzzedTeam.value = undefined;
             return false;
         }
 
-        const team = getTeamByName(teamName);
+        const team = await getTeamByName(teamName);
         if(!team) return false;
         buzzedTeam.value = team;
         return true;
@@ -61,12 +60,9 @@ export const useTeamsStore = defineStore('teams', () => {
     const setActiveTeam = (index?: number | undefined) => {
         if(index === undefined) {
             activeTeam.value = undefined;
-        }
-
-        if(index !== undefined) {
-            activeTeam.value = teams.value[index];
             return;
         }
+        activeTeam.value = teams.value[index];
     };
 
     const setNextActiveTeam = (forwards: boolean) => {
@@ -86,16 +82,11 @@ export const useTeamsStore = defineStore('teams', () => {
     }; 
 
     const resetPoints = () => {
-        teams.value = teams.value.map((team) => {
-            return {
-                ...team,
-                points: 0,
-            }
-        })
+        teams.value.forEach(team => team.points = 0);
     };
 
-    return {teams, activeTeam, buzzedTeam, disableBuzzer, initializeTeams, getTeamByName, addPoints, substractPoints, setBuzzedTeam, setActiveTeam, setNextActiveTeam, resetPoints};
+    return {teams, activeTeam, buzzedTeam, disableBuzzer, initializeTeams, getTeamByName, setBuzzedTeam, setActiveTeam, setNextActiveTeam, resetPoints, updateTeamPoints};
 }, {
     persist: {storage: piniaPluginPersistedstate.localStorage()},
-    share: {enable: true}
+    share: {enable: false}
 });

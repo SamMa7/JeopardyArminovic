@@ -30,6 +30,10 @@ export enum WebsocketMsg {
     BUZZED = 'buzzed',
     CONNECT= 'connected',
     DISCONNECT = 'disconnected',
+    ACTIVATE = 'activate',
+    DEACTIVATE = 'deativate',
+    TEAMUPDATE = 'teamUpdate',
+    RESETPOINTS = 'resetpoints'
 }
 
 export type errorType = 'username' | 'password' | 'booth' | 'server';

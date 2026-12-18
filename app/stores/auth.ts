@@ -18,9 +18,7 @@ export const useAuthStore = defineStore('auth', () => {
 
     const login = async (userName: string, userPassword: string): Promise<{ login: boolean; reason?: errorType; team?: 'ArminAdmin' | string; }> => {
         const { basicAuthUser, basicAuthPassword } = useRuntimeConfig().public;
-        console.log(basicAuthUser);
-        console.log(userName);
-
+        
         if(userName == basicAuthUser) {
             if(basicAuthPassword !== userPassword) return {login: false, reason: 'password'};
             user.value = 'ArminAdmin';
