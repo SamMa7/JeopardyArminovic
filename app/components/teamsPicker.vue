@@ -1,9 +1,7 @@
 <template>
-    <ClientOnly>
-        <select v-model="model">
-            <option v-for="team in teams" :value="team">{{ team.name }}</option>
-        </select>
-    </ClientOnly>
+    <select v-model="model">
+        <option v-for="team in teams" :value="team">{{ team.name }}</option>
+    </select>
 </template>
 
 <script setup lang="ts">

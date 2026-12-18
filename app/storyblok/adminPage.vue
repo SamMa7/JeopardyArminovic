@@ -9,21 +9,17 @@
                 <div class="panel justify-between col-span-1">
                     <div class="flex flex-col gap-2 h-full">
                         <div>
-                            <ClientOnly>
                                 <h2 class="pr-3 float-left">Board Wählen:</h2>
                                 <select v-model="activeIndex">
                                     <option v-for="(board, _index) in quiz" :value="_index">{{ board.name }}</option>
                                 </select>
-                            </ClientOnly>
                         </div>
                         <h2>Aktive Frage</h2>
-                        <ClientOnly>
                             <span>Category: {{ currentQuestion?.category }}</span>
                             <div class="h-full">
                                 <div class="h-1/2">Frage: {{ currentQuestion?.question }}</div>
                                 <div class="h-1/2">Antwort: {{ currentQuestion?.answer }}</div>
                             </div>
-                        </ClientOnly>
                     </div>
                     <div class="flex flex-wrap gap-x-4 gap-y-2">
                         <button @click="resetSelectedQuestion()">Frage zurücksetzen</button>
@@ -35,9 +31,7 @@
                 
                 <div class="panel col-span-1">
                     <h2 lass="pb-2">Team Controlls</h2>
-                    <ClientOnly>
                         <span>an der Reihe: <TeamsPicker v-model="activeTeam" /></span>
-                    </ClientOnly>
                     <div class="flex flex-wrap gap-x-4 gap-y-2">
                         <button @click="setActiveTeam(undefined)">Aktive Team zurücksetzen</button>
                         <button @click="setActiveTeam(0)">erstes Team aktiv setzen</button>
@@ -86,7 +80,6 @@
             <div class="grid grid-cols-2 gap-5">
                 <div class="panel col-span-1">
                     <h2 class="pb-2"">Punktestand</h2>
-                    <ClientOnly>
                         <table>
                             <tbody>
                                 <tr class="px-1">
@@ -99,22 +92,19 @@
                                 </tr>
                             </tbody>
                         </table>
-                    </ClientOnly>
                 </div>
                 <div class="panel col-span-1">
                     <h2 class="pb-2">Navigation</h2>
                     <div class="flex gap-2 flex-wrap">
-                        <ClientOnly>
                             <nuxt-link to="/" target="_blank" class="button" >Zum Spiel</nuxt-link>
                             <nuxt-link v-for="team in teams" :to="`/teams/${team.name.toLowerCase().replace(' ','-')}`" target="_blank" class="button">{{ team.name }}</nuxt-link>
-                        </ClientOnly>
                     </div>
                 </div>
             </div>
             <div class="panel size-full">
                 <div class="flex gap-5 items-center">
                     <button @click="messages = []">Nachrichten Leeren</button>
-                    <ClientOnly>status: {{ wsStatusToString(status) }} </ClientOnly>
+                    status: {{ wsStatusToString(status) }}
                 </div>
 
                 <div class="h-full max-h-full overflow-scroll overflow-x-hidden flex flex-col gap-y-2">
