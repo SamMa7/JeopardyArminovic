@@ -143,11 +143,7 @@ import { wsStatusToString } from '~/util/helper';
     const { logout } = authStore;
 
     const addPointsValue = ref(currentQuestion.value?.points ?? 0);
-    const addPointsTeam = computed(() => {
-        if(buzzedTeam.value) return buzzedTeam.value;
-        if(activeTeam.value) return activeTeam.value;
-        return teams.value[0];
-    })
+    const addPointsTeam = ref(buzzedTeam.value ?? activeTeam.value ?? teams.value[0]);
 
     const messages = ref<string[]>([]);
     const { status, send, open, close } = useWebSocket(`/ws/websocket`, {
@@ -195,4 +191,19 @@ import { wsStatusToString } from '~/util/helper';
     onUnmounted(() => {
         close();
     })
+
+    watch(
+        [activeTeam, buzzedTeam],
+        () => {
+            if(buzzedTeam.value) {
+                addPointsTeam.value = buzzedTeam.value;
+                return;
+            }
+            if(activeTeam.value) {
+                addPointsTeam.value = activeTeam.value;
+                return;
+            }
+            addPointsTeam.value = teams.value[0];
+        }
+    )
 </script>
